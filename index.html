@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<title>Bóveda Personal</title>
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0;background:#000;color:#f4f4f5;overflow:hidden;overscroll-behavior:none;font:15px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+button,input,select,textarea{font:inherit;color:inherit;border:0;outline:0;background:none;cursor:pointer}input,select,textarea{font-size:16px;cursor:text}
+.hid{display:none!important}#app{display:flex;flex-direction:column;height:100vh;height:100dvh}
+header{background:#09090b;border-bottom:1px solid #27272a;padding-top:env(safe-area-inset-top)}
+.bar{display:flex;align-items:center;gap:2px;height:56px;padding:0 8px}.bar h1{flex:1;font-size:18px;margin:0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib{width:42px;height:42px;font-size:20px;border-radius:50%;flex:none}.ib:active{background:#27272a}
+#main{flex:1;min-height:0;overflow-y:auto;padding:12px}
+nav{display:flex;background:#09090b;border-top:1px solid #27272a;padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;padding:7px 0;font-size:11px;color:#a1a1aa;display:flex;flex-direction:column;align-items:center}nav b{font-size:20px;font-weight:400}nav .on{color:#60a5fa}
+#comp{display:flex;align-items:flex-end;gap:6px;padding:6px;background:#09090b;border-top:1px solid #27272a}
+#txt{flex:1;min-width:0;background:#18181b;border-radius:18px;padding:9px 14px;resize:none;max-height:7rem}
+.card{background:#18181b;border-radius:14px;padding:12px;margin-bottom:10px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}.grid .card{margin:0}
+.k{font-size:12px;color:#a1a1aa}.v{font-size:19px;font-weight:600;margin-top:2px}.red{color:#f87171}.grn{color:#4ade80}.amb{color:#fbbf24}
+h2{font-size:15px;margin:16px 0 8px;color:#d4d4d8}.empty{text-align:center;color:#71717a;margin-top:60px;line-height:1.6}
+.row{display:flex;align-items:center;gap:10px;background:#18181b;border-radius:12px;padding:10px 12px;margin-bottom:6px}.row .ic{font-size:20px}
+.mid{flex:1;min-width:0}.mid b{display:block;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mid small{display:block;color:#a1a1aa;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar2{height:6px;background:#27272a;border-radius:3px;margin-top:6px;overflow:hidden}.bar2 i{display:block;height:100%}
+.btn{background:#2563eb;border-radius:12px;padding:11px 16px;text-align:center}.full{width:100%;margin-bottom:10px}.btn.g{background:#27272a}
+.chips{display:flex;gap:6px;margin-bottom:10px;overflow-x:auto}.chip{padding:6px 14px;border-radius:99px;background:#27272a;flex:none}.chip.on{background:#2563eb}
+.inp{display:block;width:100%;background:#27272a;border-radius:12px;padding:12px 14px;margin-bottom:8px}
+.nr{display:flex;justify-content:flex-end}.bub{max-width:86%;background:#1d4ed8;border-radius:18px 18px 4px 18px;padding:8px 12px;margin:2px 0;line-height:1.35}
+.bub img{display:block;width:240px;max-width:100%;height:12rem;object-fit:cover;border-radius:12px;margin-bottom:4px}.tx{white-space:pre-wrap;overflow-wrap:anywhere}
+.tag{color:#bfdbfe;font-weight:600;text-decoration:underline dotted}.meta{font-size:11px;opacity:.65;text-align:right}.fl{padding:6px 0}
+.ds{text-align:center;margin:8px 0}.ds span{font-size:12px;background:#27272a;color:#d4d4d8;border-radius:99px;padding:3px 12px}
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:40;display:none;align-items:flex-end}#modal.show{display:flex}
+.sheet{width:100%;background:#18181b;border-radius:20px 20px 0 0;padding:8px 8px calc(12px + env(safe-area-inset-bottom));max-height:90vh;max-height:90dvh;overflow-y:auto}
+.sheet>button{display:block;width:100%;text-align:left;padding:14px 16px;border-radius:12px}.sheet>button:active{background:#27272a}
+.sheet .danger{color:#f87171}.sheet .acc{color:#38bdf8}.tt{padding:10px 8px;font-weight:600;font-size:16px}.p{padding:8px;color:#d4d4d8;overflow-wrap:anywhere;white-space:pre-line}
+.sheet label{display:block;font-size:12px;color:#a1a1aa;padding:4px 4px 2px}.ckl{display:flex!important;gap:8px;align-items:center;padding:10px 4px!important;font-size:15px!important;color:#f4f4f5!important}.ckl input{width:20px;height:20px}
+.pw{display:flex;gap:4px;align-items:flex-start}.pw .inp{flex:1}.pw button{font-size:20px;padding:10px}
+#lock{position:fixed;inset:0;background:#000;z-index:60;display:flex;flex-direction:column;justify-content:center;padding:28px}#lock h1{font-size:26px;margin:0 0 6px}#lock p{color:#a1a1aa;margin:0 0 18px;line-height:1.4}
+#lmsg{color:#fbbf24;min-height:22px;margin-top:10px}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);max-width:90vw;text-align:center;background:#3f3f46;padding:8px 16px;border-radius:99px;z-index:70;display:none}
+</style></head>
+<body>
+<div id="app">
+<header><div class="bar"><button id="back" class="ib hid">‹</button><h1 id="title">Bóveda</h1><button id="sBtn" class="ib">🔍</button><button id="lkBtn" class="ib">🔒</button><button id="setBtn" class="ib">⚙️</button></div></header>
+<main id="main"></main>
+<div id="comp" class="hid"><button id="att" class="ib">📎</button><input id="file" type="file" multiple class="hid"><textarea id="txt" rows="1" placeholder="Nota rápida… #etiquetas"></textarea><button id="send" class="ib" style="background:#2563eb">➤</button></div>
+<nav id="nav"><button data-v="home"><b>🏠</b>Inicio</button><button data-v="pw"><b>🔑</b>Claves</button><button data-v="money"><b>💰</b>Dinero</button><button data-v="note"><b>📝</b>Notas</button><button data-v="more"><b>☰</b>Más</button></nav>
+</div>
+<div id="modal"></div><div id="toast"></div>
+<input id="impFile" type="file" accept=".json,application/json" class="hid">
+<div id="lock"><h1>🔐 Bóveda</h1><p id="lsub">Cargando…</p>
+<input id="lp" type="password" class="inp" placeholder="Clave maestra" autocomplete="off"><input id="lp2" type="password" class="inp hid" placeholder="Repite la clave maestra" autocomplete="off">
+<button id="lgo" class="btn">Entrar</button><div id="lmsg"></div></div>
+<script>
+'use strict';
+const $=s=>document.querySelector(s),esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const te=new TextEncoder,td=new TextDecoder,p2=n=>String(n).padStart(2,'0'),fmtD=(y,m,d)=>`${y}-${p2(m)}-${p2(d)}`;
+let db,key=null,mem=new Map,view='home',per='Mes',lastAct=0,hidAt=0,urls={},acts={},first=false,lastBk=0,pq='',qv='',tt;
+const today=()=>{const d=new Date();return fmtD(d.getFullYear(),d.getMonth()+1,d.getDate())};
+const dd=f=>Math.round((new Date(f+'T00:00')-new Date(today()+'T00:00'))/864e5);
+const dl=f=>{const d=dd(f);return d<0?`vencido hace ${-d} d`:d===0?'hoy':d===1?'mañana':`en ${d} d`};
+const money=n=>'$'+(+n||0).toLocaleString('es',{minimumFractionDigits:2,maximumFractionDigits:2});
+const sum=(a,k='monto')=>a.reduce((s,o)=>s+(+o[k]||0),0),saldo=a=>a.reduce((s,o)=>s+(o.total-o.pag),0);
+const toast=(m,ms=2000)=>{const e=$('#toast');e.textContent=m;e.style.display='block';clearTimeout(tt);tt=setTimeout(()=>e.style.display='none',ms)};
+window.addEventListener('error',e=>toast('Error: '+e.message,5000));
+window.addEventListener('unhandledrejection',e=>toast('Error: '+((e.reason&&e.reason.message)||e.reason),5000));
+const RX=/(https?:\/\/[^\s<]+)|(#[\p{L}\p{N}_]+)/gu;
+function rich(t){let o='',i=0,m;RX.lastIndex=0;while((m=RX.exec(t))){o+=esc(t.slice(i,m.index));o+=m[1]?`<a href="${esc(m[1])}" target="_blank" rel="noopener" style="color:#bae6fd">${esc(m[1])}</a>`:`<span class="tag" data-tag="${esc(m[2].toLowerCase())}">${esc(m[2])}</span>`;i=RX.lastIndex}return o+esc(t.slice(i))}
+
+/* ===== Fechas y periodos ===== */
+function inPer(f,p){const t=today();if(!f)return false;if(p==='Todo')return true;if(p==='Hoy')return f===t;if(p==='Mes')return f.slice(0,7)===t.slice(0,7);
+const d=new Date(),s=new Date(d);s.setDate(d.getDate()-(d.getDay()+6)%7);return f>=fmtD(s.getFullYear(),s.getMonth()+1,s.getDate())&&f<=t}
+function nextRep(f,r){if(!f||!r||r==='No'||f>=today())return f;let[y,m,d]=f.split('-').map(Number),s;const t=today();do{if(r==='Anual')y++;else{m++;if(m>12){m=1;y++}}s=fmtD(y,m,Math.min(d,new Date(y,m,0).getDate()))}while(s<t);return s}
+function nextDay(dia){const n=new Date();let y=n.getFullYear(),m=n.getMonth()+1;const f=()=>fmtD(y,m,Math.min(Math.max(+dia||1,1),new Date(y,m,0).getDate()));let s=f();if(s<today()){m++;if(m>12){m=1;y++}s=f()}return s}
+
+/* ===== IndexedDB ===== */
+const open=()=>new Promise((ok,no)=>{if(!window.indexedDB)return no(new Error('Sin IndexedDB'));const r=indexedDB.open('boveda2',1);r.onupgradeneeded=()=>{const d=r.result;d.createObjectStore('meta',{keyPath:'k'});d.createObjectStore('items',{keyPath:'id',autoIncrement:true});d.createObjectStore('blobs',{keyPath:'id'})};r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+const rq=r=>new Promise((ok,no)=>{r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+const S=(n,w)=>db.transaction(n,w?'readwrite':'readonly').objectStore(n);
+const mget=async k=>{const r=await rq(S('meta').get(k));return r&&r.v},mset=(k,v)=>rq(S('meta',1).put({k,v}));
+
+/* ===== Cifrado AES-GCM-256 con clave derivada (PBKDF2) ===== */
+const b64=u=>{let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(s)};
+const unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function derive(pw,salt){const k=await crypto.subtle.importKey('raw',te.encode(pw),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:400000,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function E(data){const iv=crypto.getRandomValues(new Uint8Array(12)),c=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,data)),o=new Uint8Array(12+c.length);o.set(iv);o.set(c,12);return o}
+const D=async u=>new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(0,12)},key,u.slice(12)));
+async function unlock(pw){let salt=await mget('salt');
+if(!salt){salt=crypto.getRandomValues(new Uint8Array(16));key=await derive(pw,salt);await mset('salt',salt);await mset('chk',await E(te.encode('ok')))}
+else{key=await derive(pw,salt);try{if(td.decode(await D(await mget('chk')))!=='ok')throw 0}catch(_){key=null;throw new Error('Clave incorrecta')}}
+mem.clear();for(const r of await rq(S('items').getAll())){const o=JSON.parse(td.decode(await D(r.c)));o.id=r.id;o.mod=r.mod;mem.set(r.id,o)}lastBk=(await mget('lastBackup'))||0}
+async function save(o){const{id,mod,...rest}=o,rec={mod,c:await E(te.encode(JSON.stringify(rest)))};if(id)rec.id=id;o.id=await rq(S('items',1).put(rec));mem.set(o.id,o);return o}
+async function del(o){await rq(S('items',1).delete(o.id));await rq(S('blobs',1).delete(o.id));mem.delete(o.id)}
+const putBlob=async(id,f)=>rq(S('blobs',1).put({id,c:await E(new Uint8Array(await f.arrayBuffer()))}));
+async function blobURL(o){if(urls[o.id])return urls[o.id];const r=await rq(S('blobs').get(o.id));if(!r)throw new Error('Archivo no encontrado');return urls[o.id]=URL.createObjectURL(new Blob([await D(r.c)],{type:o.ftype||'application/octet-stream'}))}
+async function openFile(id){const o=mem.get(+id);if(!o)return;const a=document.createElement('a');a.href=await blobURL(o);if(/^image\/|pdf$/.test(o.ftype||''))a.target='_blank';else a.download=o.fname;a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}
+const L=m=>[...mem.values()].filter(o=>o.mod===m);
+
+/* ===== Bloqueo ===== */
+async function showLock(){first=!(await mget('salt'));$('#lock').classList.remove('hid');$('#lp2').classList.toggle('hid',!first);
+$('#lsub').textContent=first?'Crea tu clave maestra (mínimo 10 caracteres; mejor una frase de 4 palabras). Cifra todo lo que guardes. Si la olvidas, NO se puede recuperar nada.':'Escribe tu clave maestra para abrir.';$('#lmsg').textContent=crypto.subtle?'':'Se necesita HTTPS para el cifrado. Abre la app desde tu dirección https.'}
+function lock(){key=null;mem.clear();Object.values(urls).forEach(u=>URL.revokeObjectURL(u));urls={};closeM();$('#main').innerHTML='';showLock()}
+const lmsg=m=>$('#lmsg').textContent=m;
+$('#lgo').onclick=async()=>{const pw=$('#lp').value;if(!crypto.subtle)return;if(first){if(pw.length<10)return lmsg('Mínimo 10 caracteres');if(pw!==$('#lp2').value)return lmsg('Las claves no coinciden')}
+lmsg('Verificando…');await new Promise(r=>setTimeout(r,30));try{await unlock(pw);$('#lock').classList.add('hid');$('#lp').value=$('#lp2').value='';lmsg('');lastAct=Date.now();view='home';render()}catch(e){lmsg(e.message==='Clave incorrecta'?e.message:'Error: '+e.message)}};
+$('#lp').addEventListener('keydown',e=>{if(e.key==='Enter'&&!first)$('#lgo').click()});$('#lp2').addEventListener('keydown',e=>{if(e.key==='Enter')$('#lgo').click()});
+document.addEventListener('visibilitychange',()=>{if(!key)return;if(document.hidden)hidAt=Date.now();else if(Date.now()-hidAt>60000)lock()});
+setInterval(()=>{if(key&&Date.now()-lastAct>120000)lock()},10000);
+['click','keydown','touchstart'].forEach(e=>document.addEventListener(e,()=>{lastAct=Date.now()},{passive:true}));
+$('#lkBtn').onclick=lock;
+
+/* ===== Modales ===== */
+function modal(h,a){acts=a||{};$('#modal').innerHTML='<div class="sheet">'+h+'</div>';$('#modal').classList.add('show')}
+const closeM=()=>$('#modal').classList.remove('show');
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')return closeM();const b=e.target.closest('[data-a]');if(b&&acts[b.dataset.a])acts[b.dataset.a](b)});
+const askConfirm=(m,ok='Eliminar')=>new Promise(r=>modal(`<div class="p">${esc(m)}</div><button data-a="ok" class="danger">${esc(ok)}</button><button data-a="no">Cancelar</button>`,{ok:()=>{closeM();r(true)},no:()=>{closeM();r(false)}}));
+const askNum=t=>new Promise(r=>{modal(`<div class="tt">${esc(t)}</div><input id="an" class="inp" inputmode="decimal" placeholder="0.00"><button data-a="ok" class="acc">Aceptar</button><button data-a="no">Cancelar</button>`,{ok:()=>{const v=parseFloat($('#an').value.replace(',','.'));closeM();r(isNaN(v)?null:v)},no:()=>{closeM();r(null)}});setTimeout(()=>$('#an').focus(),60)});
+async function copy(t){try{await navigator.clipboard.writeText(t)}catch(_){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}toast('Copiado (se borra en 30 s)');setTimeout(()=>{try{navigator.clipboard.writeText(' ')}catch(_){}},30000)}
+function genPw(){const c='abcdefghijkmnopqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789!@#$%&*?-_+=',r=crypto.getRandomValues(new Uint32Array(18));return[...r].map(x=>c[x%c.length]).join('')}
+
+/* ===== Definición de módulos ===== */
+const bar=(p,g)=>`<div class="bar2"><i style="width:${Math.min(100,Math.max(0,p*100))}%;background:${g?'#22c55e':p>1?'#ef4444':p>.8?'#f59e0b':'#22c55e'}"></i></div>`;
+const spent=c=>sum(L('mov').filter(o=>o.tipo==='Gasto'&&inPer(o.fecha,'Mes')&&(o.cat||'').toLowerCase()===(c||'').toLowerCase()));
+const asc=k=>(a,b)=>(a[k]||'9')<(b[k]||'9')?-1:1;
+const MD={
+pw:{n:'Claves',i:'🔑',f:[['site','Sitio (palabra principal)','t'],['user','Usuario o correo','t'],['pass','Contraseña','p'],['url','Enlace','t'],['notes','Notas','a']],t:o=>o.site,s:o=>o.user},
+mov:{n:'Movimiento',i:'💰',req:'monto',f:[['tipo','Tipo','s',['Gasto','Ingreso']],['monto','Monto','n'],['cat','Categoría','t'],['fecha','Fecha','D'],['nota','Nota','t']],t:o=>o.cat||o.tipo,s:o=>o.fecha+(o.nota?' · '+o.nota:''),r:o=>(o.tipo==='Gasto'?'−':'+')+money(o.monto),rc:o=>o.tipo==='Gasto'?'red':'grn',so:(a,b)=>a.fecha<b.fecha?1:a.fecha>b.fecha?-1:b.ts-a.ts},
+deb:{n:'Deudas',i:'🧾',f:[['tipo','Tipo','s',['Yo debo','Me deben']],['quien','Persona o entidad','t'],['total','Monto total','n'],['pag','Abonado','n'],['vence','Fecha límite','d'],['nota','Nota','t']],t:o=>o.quien,s:o=>o.tipo+(o.vence?' · vence '+o.vence:''),r:o=>money(o.total-o.pag),rc:o=>o.tipo==='Yo debo'?'red':'grn',bar:o=>[o.total?o.pag/o.total:0,1],acc:['pag','➕ Registrar abono']},
+rec:{n:'Recordatorios',i:'⏰',f:[['t','Título','t'],['fecha','Fecha','D'],['rep','Repetir','s',['No','Mensual','Anual']],['nota','Nota','t'],['hecho','Marcar como hecho','c']],t:o=>(o.hecho?'✔ ':'')+o.t,s:o=>nextRep(o.fecha,o.rep)+(o.rep&&o.rep!=='No'?' · '+o.rep:''),so:(a,b)=>!!a.hecho-!!b.hecho||(nextRep(a.fecha,a.rep)<nextRep(b.fecha,b.rep)?-1:1)},
+sub:{n:'Suscripciones y gastos fijos',i:'🔁',f:[['t','Nombre','t'],['monto','Monto mensual','n'],['dia','Día de cobro (1-31)','n'],['nota','Nota','t']],t:o=>o.t,s:o=>'Próximo cobro: '+nextDay(o.dia),r:o=>money(o.monto),so:(a,b)=>nextDay(a.dia)<nextDay(b.dia)?-1:1},
+bud:{n:'Presupuestos',i:'📊',req:'lim',f:[['cat','Categoría (igual que en tus gastos)','t'],['lim','Límite mensual','n']],t:o=>o.cat,s:o=>`${money(spent(o.cat))} de ${money(o.lim)} este mes`,bar:o=>[o.lim?spent(o.cat)/o.lim:0,0]},
+goal:{n:'Metas de ahorro',i:'🎯',req:'obj',f:[['t','Meta','t'],['obj','Objetivo','n'],['ahorr','Ahorrado','n'],['fecha','Fecha límite','d']],t:o=>o.t,s:o=>`${money(o.ahorr)} de ${money(o.obj)}`+(o.fecha?' · '+o.fecha:''),bar:o=>[o.obj?o.ahorr/o.obj:0,1],acc:['ahorr','➕ Añadir ahorro']},
+doc:{n:'Documentos',i:'📁',f:[['t','Nombre','t'],['vence','Vence','d'],['nota','Notas','a'],['file','Archivo (foto o PDF)','f']],t:o=>o.t,s:o=>(o.vence?'Vence '+o.vence+' · ':'')+(o.fname||'sin archivo'),so:asc('vence')},
+sal:{n:'Salud',i:'❤️',f:[['tipo','Tipo','s',['Medicina','Cita','Vacuna','Estudio','Peso']],['t','Título o valor','t'],['fecha','Fecha','D'],['nota','Detalle','a']],t:o=>o.t,s:o=>o.tipo+' · '+o.fecha,so:(a,b)=>a.fecha<b.fecha?1:-1},
+lst:{n:'Listas',i:'✅',ck:1,f:[['t','Elemento','t'],['lista','Lista (compras, pendientes…)','t'],['ok','Hecho','c']],t:o=>o.t,s:o=>o.lista,so:(a,b)=>!!a.ok-!!b.ok||b.ts-a.ts},
+note:{n:'Nota',i:'📝',f:[['text','Texto','a']],t:o=>o.text}};
+const MORE=['deb','rec','sub','bud','goal','doc','sal','lst'];
+
+/* ===== Formulario genérico ===== */
+function form(m,o,pre){const d=MD[m],v=o||pre||{};let h=`<div class="tt">${o?'Editar':'Nuevo'} · ${d.n}</div>`;
+d.f.forEach(([k,l,t,op])=>{const id='f_'+k,x=v[k];
+if(t==='c')h+=`<label class="ckl"><input type="checkbox" id="${id}" ${x?'checked':''}>${l}</label>`;
+else{h+=`<label>${l}</label>`;
+if(t==='s')h+=`<select id="${id}" class="inp">${op.map(y=>`<option ${y===(x||op[0])?'selected':''}>${y}</option>`).join('')}</select>`;
+else if(t==='a')h+=`<textarea id="${id}" rows="3" class="inp">${esc(x)}</textarea>`;
+else if(t==='p')h+=`<div class="pw"><input id="${id}" type="password" class="inp" value="${esc(x)}" autocomplete="off"><button data-a="eye">👁</button><button data-a="gen">🎲</button></div>`;
+else if(t==='f')h+=`<input id="${id}" type="file" class="inp">${v.fname?`<div class="k" style="padding:0 4px 8px">Actual: ${esc(v.fname)}</div>`:''}`;
+else if(t==='n')h+=`<input id="${id}" class="inp" inputmode="decimal" value="${x==null?'':x}">`;
+else if(t==='d'||t==='D')h+=`<input id="${id}" type="date" class="inp" value="${esc(x==null&&t==='D'?today():x)}">`;
+else h+=`<input id="${id}" class="inp" value="${esc(x)}" ${k==='cat'?'list="cats"':''}>`}});
+h+=`<datalist id="cats">${[...new Set([...L('mov'),...L('bud')].map(z=>z.cat).filter(Boolean))].map(c=>`<option value="${esc(c)}">`).join('')}</datalist><button data-a="ok" class="acc">Guardar</button>`;
+if(o&&d.acc)h+=`<button data-a="acc">${d.acc[1]}</button>`;if(o)h+=`<button data-a="del" class="danger">🗑️ Eliminar</button>`;h+=`<button data-a="no">Cancelar</button>`;
+modal(h,{no:closeM,eye(){const i=$('#f_pass');i.type=i.type==='password'?'text':'password'},gen(){const i=$('#f_pass');i.value=genPw();i.type='text'},
+async acc(){const n=await askNum(d.acc[1].slice(2));if(n==null)return;o[d.acc[0]]=(+o[d.acc[0]]||0)+n;await save(o);render();toast('Guardado')},
+async del(){if(await askConfirm('¿Eliminar definitivamente?')){await del(o);render()}},
+async ok(){const n=o?{...o}:{mod:m,ts:Date.now()};let file=null;
+for(const[k,,t]of d.f){const el=$('#f_'+k);if(t==='c')n[k]=el.checked;else if(t==='f'){if(el.files[0]){file=el.files[0];n.fname=file.name;n.ftype=file.type;n.fsize=file.size}}else{const x=el.value.trim();n[k]=t==='n'?(parseFloat(x.replace(',','.'))||0):x}}
+const rk=d.req||d.f[0][0];if(!n[rk])return toast('Falta: '+d.f.find(f=>f[0]===rk)[1]);
+await save(n);if(file)await putBlob(n.id,file);closeM();render()}})}
+const newItem=(m,pre)=>form(m,null,pre);
+
+/* ===== Detalle de clave ===== */
+function pwView(o){modal(`<div class="tt">🔑 ${esc(o.site)}</div><div class="p">Usuario: <b>${esc(o.user||'—')}</b></div><button data-a="cu">📋 Copiar usuario</button><div class="p">Contraseña: <b id="pv">••••••••</b></div><button data-a="show">👁 Mostrar 10 s</button><button data-a="cp" class="acc">📋 Copiar contraseña</button>${o.url?'<button data-a="go">🌐 Abrir sitio</button>':''}${o.notes?`<div class="p">${esc(o.notes)}</div>`:''}<button data-a="ed">✏️ Editar</button><button data-a="no">Cerrar</button>`,
+{no:closeM,cu:()=>copy(o.user||''),cp:()=>copy(o.pass||''),show(){const e=$('#pv');e.textContent=o.pass||'(vacía)';setTimeout(()=>{if(e.isConnected)e.textContent='••••••••'},10000)},go(){window.open(/^https?:/.test(o.url)?o.url:'https://'+o.url,'_blank','noopener')},ed:()=>form('pw',o)})}
+function openItem(o){if(o.mod==='pw')pwView(o);else form(o.mod,o)}
+
+/* ===== Vistas ===== */
+const rowH=(o,d)=>{const b=d.bar?d.bar(o):null;return`<div class="row" data-id="${o.id}"><span class="ic" ${d.ck?`data-ck="${o.id}"`:''}>${d.ck?(o.ok?'✅':'⬜'):d.i}</span><div class="mid"><b>${esc(d.t(o))}</b><small>${esc(d.s?d.s(o):'')}</small>${b?bar(b[0],b[1]):''}</div>${d.r?`<span class="${d.rc?d.rc(o):''}">${esc(d.r(o))}</span>`:''}</div>`};
+function events(){const ev=[],add=(ic,txt,date,o)=>{if(date)ev.push({ic,txt,date,d:dd(date),o})};
+L('rec').filter(o=>!o.hecho).forEach(o=>add('⏰',o.t,nextRep(o.fecha,o.rep),o));L('doc').forEach(o=>add('📁',o.t+' vence',o.vence,o));
+L('deb').filter(o=>o.total-o.pag>0).forEach(o=>add('🧾',(o.tipo==='Yo debo'?'Pagar a ':'Cobrar a ')+o.quien+' '+money(o.total-o.pag),o.vence,o));
+L('goal').filter(o=>o.ahorr<o.obj).forEach(o=>add('🎯',o.t,o.fecha,o));L('sub').forEach(o=>add('🔁',o.t+' '+money(o.monto),nextDay(o.dia),o));
+return ev.filter(e=>e.d<=30).sort((a,b)=>a.d-b.d)}
+function home(){const mv=L('mov'),g=p=>sum(mv.filter(o=>o.tipo==='Gasto'&&inPer(o.fecha,p))),im=sum(mv.filter(o=>o.tipo==='Ingreso'&&inPer(o.fecha,'Mes'))),dv=L('deb').filter(o=>o.total-o.pag>0);
+const days=lastBk?Math.floor((Date.now()-lastBk)/864e5):null,ev=events(),bs=L('bud');let h='';
+if(days===null||days>=30)h+=`<div class="card amb" data-go="bk">⚠️ ${days===null?'Aún no has hecho un respaldo.':`Hace ${days} días que no haces respaldo.`} Toca para respaldar.</div>`;
+h+=`<div class="grid"><div class="card"><div class="k">Gastos hoy</div><div class="v">${money(g('Hoy'))}</div></div><div class="card"><div class="k">Gastos de la semana</div><div class="v">${money(g('Semana'))}</div></div><div class="card"><div class="k">Gastos del mes</div><div class="v red">${money(g('Mes'))}</div></div><div class="card"><div class="k">Ingresos del mes</div><div class="v grn">${money(im)}</div></div><div class="card"><div class="k">Yo debo</div><div class="v red">${money(saldo(dv.filter(o=>o.tipo==='Yo debo')))}</div></div><div class="card"><div class="k">Me deben</div><div class="v grn">${money(saldo(dv.filter(o=>o.tipo!=='Yo debo')))}</div></div></div>`;
+h+=`<div class="card"><div class="k">Balance del mes</div><div class="v ${im-g('Mes')<0?'red':'grn'}">${money(im-g('Mes'))}</div><div class="k" style="margin-top:6px">Suscripciones y gastos fijos: ${money(sum(L('sub')))} al mes</div></div>`;
+h+='<h2>Próximos 30 días</h2>'+(ev.map(e=>`<div class="row" data-id="${e.o.id}"><span class="ic">${e.ic}</span><div class="mid"><b>${esc(e.txt)}</b><small>${e.date}</small></div><span class="${e.d<0?'red':e.d<=3?'amb':''}">${dl(e.date)}</span></div>`).join('')||'<div class="k">Nada pendiente 🎉</div>');
+if(bs.length)h+='<h2>Presupuestos del mes</h2>'+bs.map(o=>rowH(o,MD.bud)).join('');return h}
+function moneyV(){const m=L('mov').filter(o=>inPer(o.fecha,per)),g=m.filter(o=>o.tipo==='Gasto'),i=sum(m.filter(o=>o.tipo==='Ingreso')),gs=sum(g),cats={};
+g.forEach(o=>{const c=o.cat||'Sin categoría';cats[c]=(cats[c]||0)+o.monto});const top=Object.entries(cats).sort((a,b)=>b[1]-a[1]).slice(0,6);
+let h=`<div class="chips">${['Hoy','Semana','Mes','Todo'].map(p=>`<button class="chip ${p===per?'on':''}" data-per="${p}">${p}</button>`).join('')}</div>`;
+h+=`<div class="grid" style="grid-template-columns:1fr 1fr 1fr"><div class="card"><div class="k">Ingresos</div><div class="v grn" style="font-size:15px">${money(i)}</div></div><div class="card"><div class="k">Gastos</div><div class="v red" style="font-size:15px">${money(gs)}</div></div><div class="card"><div class="k">Balance</div><div class="v ${i-gs<0?'red':'grn'}" style="font-size:15px">${money(i-gs)}</div></div></div>`;
+h+=`<div class="grid"><button class="btn" data-new="mov:Gasto">− Gasto</button><button class="btn g" data-new="mov:Ingreso">+ Ingreso</button></div>`;
+if(top.length)h+='<h2>Gastos por categoría</h2><div class="card">'+top.map(([c,v])=>`<div style="margin-bottom:8px"><div style="display:flex;justify-content:space-between"><span>${esc(c)}</span><span>${money(v)}</span></div>${bar(v/top[0][1],1)}</div>`).join('')+'</div>';
+return h+'<h2>Movimientos</h2>'+(m.sort(MD.mov.so).map(o=>rowH(o,MD.mov)).join('')||'<div class="empty" style="margin-top:20px">Sin movimientos en este periodo</div>')}
+const pwList=()=>{const f=pq.toLowerCase(),a=L('pw').filter(o=>!f||((o.site||'')+' '+(o.user||'')).toLowerCase().includes(f)).sort((a,b)=>(a.site||'').localeCompare(b.site||''));return a.map(o=>rowH(o,MD.pw)).join('')||`<div class="empty">${L('pw').length?'Sin coincidencias':'Aún no guardas claves.<br>Toca “Nueva clave”.'}</div>`};
+function notesV(){const ns=L('note').sort((a,b)=>a.ts-b.ts);if(!ns.length)return'<div class="empty">Escribe tu primera nota abajo 👇<br>Usa #etiquetas para organizar.</div>';let h='',day='';
+for(const o of ns){const d=new Date(o.ts).toDateString();if(d!==day){day=d;h+=`<div class="ds"><span>${new Date(o.ts).toLocaleDateString('es',{weekday:'long',day:'numeric',month:'long'})}</span></div>`}
+h+=`<div class="nr"><div class="bub" data-id="${o.id}">${o.fname?((o.ftype||'').startsWith('image/')?`<img data-bid="${o.id}" data-open="${o.id}" alt="">`:`<div class="fl" data-open="${o.id}">📄 ${esc(o.fname)}</div>`):''}${o.text?`<div class="tx">${rich(o.text)}</div>`:''}<div class="meta">${new Date(o.ts).toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit'})}</div></div></div>`}return h}
+function modV(m){const d=MD[m],a=L(m).sort(d.so||((x,y)=>y.ts-x.ts));let h=`<button class="btn full" data-new="${m}">＋ Nuevo</button>`;
+if(m==='sub')h+=`<div class="card"><div class="k">Total mensual</div><div class="v">${money(sum(a))}</div></div>`;
+if(m==='deb')h+=`<div class="grid"><div class="card"><div class="k">Yo debo</div><div class="v red">${money(saldo(a.filter(o=>o.tipo==='Yo debo')))}</div></div><div class="card"><div class="k">Me deben</div><div class="v grn">${money(saldo(a.filter(o=>o.tipo!=='Yo debo')))}</div></div></div>`;
+return h+(a.map(o=>rowH(o,d)).join('')||'<div class="empty" style="margin-top:30px">Sin elementos</div>')}
+const resH=()=>{const t=qv.toLowerCase().split(/\s+/).filter(Boolean);if(!t.length)return'<div class="empty">Busca en todo: claves, notas, gastos, documentos…<br>También #etiquetas y fechas (2026-12).</div>';
+const a=[...mem.values()].filter(o=>{const s=Object.entries(o).filter(([k])=>!['pass','id','mod','ts','ftype','fsize'].includes(k)).map(x=>x[1]).join(' ').toLowerCase();return t.every(w=>s.includes(w))}).sort((a,b)=>b.ts-a.ts).slice(0,100);
+return a.map(o=>`<div class="row" data-id="${o.id}"><span class="ic">${MD[o.mod].i}</span><div class="mid"><b>${esc(MD[o.mod].t(o))}</b><small>${esc(MD[o.mod].n)}${o.mod==='pw'?'':' · '+esc((MD[o.mod].s?MD[o.mod].s(o):''))}</small></div></div>`).join('')||'<div class="empty">Sin resultados</div>'};
+
+function render(){if(!key)return;const mn=$('#main'),tab=['home','pw','money','note'].includes(view)?view:'more',isMod=MORE.includes(view);
+$('#nav').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===tab&&view!=='search'));$('#comp').classList.toggle('hid',view!=='note');$('#back').classList.toggle('hid',!isMod);
+$('#title').textContent=isMod?MD[view].i+' '+MD[view].n:{home:'Bóveda',pw:'Claves',money:'Dinero',note:'Notas',more:'Más',search:'Buscar'}[view];
+let h='';if(view==='home')h=home();else if(view==='money')h=moneyV();else if(view==='note')h=notesV();else if(isMod)h=modV(view);
+else if(view==='pw')h=`<button class="btn full" data-new="pw">＋ Nueva clave</button><input id="pqi" class="inp" placeholder="Escribe el sitio: netflix, banco…" value="${esc(pq)}" autocomplete="off"><div id="pl">${pwList()}</div>`;
+else if(view==='search')h=`<input id="qi" class="inp" placeholder="Buscar en todo…" value="${esc(qv)}" autocomplete="off"><div id="res">${resH()}</div>`;
+else h=MORE.map(m=>`<div class="row" data-go="${m}"><span class="ic">${MD[m].i}</span><div class="mid"><b>${MD[m].n}</b></div><span class="k">${L(m).length}</span></div>`).join('')+`<div class="row" data-go="bk"><span class="ic">💾</span><div class="mid"><b>Respaldo y ajustes</b></div></div>`;
+mn.innerHTML=h;mn.querySelectorAll('img[data-bid]').forEach(async i=>{try{i.src=await blobURL(mem.get(+i.dataset.bid))}catch(_){}});
+if(view==='note')mn.scrollTop=mn.scrollHeight;
+const pi=$('#pqi');if(pi)pi.oninput=e=>{pq=e.target.value;$('#pl').innerHTML=pwList()};const qi=$('#qi');if(qi){qi.oninput=e=>{qv=e.target.value;$('#res').innerHTML=resH()};if(!qv)qi.focus()}}
+
+/* ===== Eventos ===== */
+$('#main').addEventListener('click',e=>{const t=e.target;let x;
+if(t.dataset.tag){qv=t.dataset.tag;view='search';render()}
+else if((x=t.closest('[data-open]'))){openFile(x.dataset.open)}
+else if((x=t.closest('[data-ck]'))){const o=mem.get(+x.dataset.ck);o.ok=!o.ok;save(o).then(render)}
+else if((x=t.closest('[data-per]'))){per=x.dataset.per;render()}
+else if((x=t.closest('[data-new]'))){const[m,tp]=x.dataset.new.split(':');newItem(m,tp?{tipo:tp}:null)}
+else if((x=t.closest('[data-go]'))){if(x.dataset.go==='bk')settings();else{view=x.dataset.go;render()}}
+else if((x=t.closest('[data-id]'))){const o=mem.get(+x.dataset.id);if(o)openItem(o)}});
+$('#nav').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b){view=b.dataset.v;render()}});
+$('#back').onclick=()=>{view='more';render()};
+$('#sBtn').onclick=()=>{view='search';render()};$('#setBtn').onclick=settings;
+const autosize=()=>{const t=$('#txt');t.style.height='auto';t.style.height=Math.min(t.scrollHeight,112)+'px'};$('#txt').addEventListener('input',autosize);
+$('#send').onclick=async()=>{const x=$('#txt').value.trim();if(!x)return;$('#txt').value='';autosize();await save({mod:'note',ts:Date.now(),text:x});render()};
+$('#att').onclick=()=>$('#file').click();
+$('#file').addEventListener('change',async e=>{const fs=[...e.target.files];e.target.value='';for(const f of fs){const o=await save({mod:'note',ts:Date.now(),text:'',fname:f.name,ftype:f.type,fsize:f.size});await putBlob(o.id,f)}if(fs.length){toast(fs.length+' archivo(s) cifrado(s)');render()}});
+
+/* ===== Ajustes y respaldo cifrado ===== */
+function settings(){if(!key)return;modal(`<div class="tt">Ajustes</div><div class="p">${mem.size} elementos cifrados\nÚltimo respaldo: ${lastBk?new Date(lastBk).toLocaleDateString('es'):'nunca'}</div><button data-a="exp">⬆️ Exportar respaldo cifrado</button><button data-a="imp">⬇️ Importar respaldo</button><button data-a="per">🛡️ Proteger almacenamiento</button><button data-a="lk">🔐 Bloquear ahora</button><button data-a="x">Cerrar</button>`,
+{x:closeM,exp:exportar,imp(){closeM();$('#impFile').click()},lk(){closeM();lock()},async per(){closeM();let ok=false;try{ok=navigator.storage&&await navigator.storage.persist()}catch(_){}toast(ok?'Almacenamiento protegido':'El navegador no lo concedió',3000)}})}
+async function exportar(){closeM();toast('Preparando respaldo…',60000);
+const P=[`{"app":"boveda2","salt":"${b64(await mget('salt'))}","chk":"${b64(await mget('chk'))}","items":[`],items=await rq(S('items').getAll());
+P.push(items.map(r=>JSON.stringify({id:r.id,mod:r.mod,c:b64(r.c)})).join(','),'],"blobs":[');let last=0,f=true;
+for(;;){const rs=await rq(S('blobs').getAll(IDBKeyRange.lowerBound(last,true),20));if(!rs.length)break;for(const r of rs){last=r.id;P.push((f?'':',')+JSON.stringify({id:r.id,c:b64(r.c)}));f=false}}
+P.push(']}');const blob=new Blob(P,{type:'application/json'}),name=`boveda-respaldo-${today()}.json`,file=new File([blob],name,{type:'application/json'}),cs=!!(navigator.canShare&&navigator.canShare({files:[file]}));
+await mset('lastBackup',lastBk=Date.now());toast('Listo',500);
+modal(`<div class="tt">Respaldo listo</div><div class="p">${items.length} elementos · ${(blob.size/1e6).toFixed(1)} MB\nEstá cifrado: solo se abre con tu clave maestra.</div><button data-a="sv" class="acc">💾 Guardar en el teléfono</button>${cs?'<button data-a="sh">📤 Compartir / enviar a…</button>':''}<button data-a="x">Cerrar</button>`,
+{x:closeM,sv(){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)},async sh(){try{await navigator.share({files:[file],title:name})}catch(_){}}});render()}
+$('#impFile').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;let d;try{d=JSON.parse(await f.text())}catch(_){return toast('Archivo no válido')}
+if(d.app!=='boveda2'||!Array.isArray(d.items))return toast('No es un respaldo de Bóveda');
+if(!await askConfirm(`Respaldo con ${d.items.length} elementos.\nEsto REEMPLAZA todo lo actual y la clave maestra pasará a ser la del respaldo.`,'Reemplazar todo'))return;
+toast('Importando…',60000);for(const n of['items','blobs','meta'])await rq(S(n,1).clear());await mset('salt',unb64(d.salt));await mset('chk',unb64(d.chk));
+for(const r of d.items)await rq(S('items',1).put({id:r.id,mod:r.mod,c:unb64(r.c)}));for(const r of d.blobs||[])await rq(S('blobs',1).put({id:r.id,c:unb64(r.c)}));
+toast('Listo. Escribe la clave maestra del respaldo',4000);lock()});
+
+/* ===== Arranque ===== */
+(async()=>{try{db=await open();await showLock();if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){$('#lsub').textContent='No se pudo abrir la base de datos local.';lmsg(e.message+' (si usas modo privado, sal de él)')}})();
+</script></body></html>
